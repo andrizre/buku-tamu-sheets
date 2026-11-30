@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Tamu — Google Sheets</title>
+<style>
+  :root { --teal:#1F7A7A; --terra:#E86A3C; --cream:#F2E8C9; --ink:#223; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f6f2e8; color:var(--ink); }
+  header { background:var(--teal); color:#fff; padding:28px 20px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:26px; }
+  header p { margin:0; opacity:.9; font-size:14px; }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 48px; }
+  .card { background:#fff; border:1px solid #e5ddc8; border-radius:12px; padding:18px; margin-bottom:18px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
+  input, textarea { width:100%; padding:10px 12px; border:1px solid #cfc8ae; border-radius:8px; font:inherit; }
+  textarea { min-height:84px; resize:vertical; }
+  button { margin-top:14px; width:100%; padding:12px; border:0; border-radius:8px; background:var(--terra); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  #status { font-size:13px; color:#666; margin-top:10px; min-height:18px; }
+  .entry { border-bottom:1px solid #eee6d2; padding:12px 2px; }
+  .entry:last-child { border-bottom:0; }
+  .entry b { color:var(--teal); }
+  .entry time { display:block; font-size:12px; color:#999; margin-top:2px; }
+  .entry p { margin:6px 0 0; white-space:pre-wrap; }
+  .empty { color:#999; font-size:14px; text-align:center; padding:12px 0; }
+  footer { text-align:center; font-size:12px; color:#999; }
+  footer a { color:var(--teal); }
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 Buku Tamu</h1>
+  <p>Website sederhana — datanya tersimpan di Google Sheets lewat Google Apps Script.</p>
+</header>
+<main>
+  <form class="card" id="form">
+    <label for="nama">Nama</label>
+    <input id="nama" maxlength="80" placeholder="Nama kamu" required>
+    <label for="pesan">Pesan</label>
+    <textarea id="pesan" maxlength="500" placeholder="Tulis pesanmu di sini…" required></textarea>
+    <button type="submit" id="kirim">Kirim ke Google Sheets</button>
+    <div id="status"></div>
+  </form>
+
+  <section class="card">
+    <h2 style="margin:0 0 6px;font-size:18px;">Isi buku tamu</h2>
+    <div id="daftar"><p class="empty">Memuat…</p></div>
+  </section>
+
+  <footer>
+    Data: <a id="sheetLink" href="#" target="_blank" rel="noopener">Google Sheets (Demo Website — Buku Tamu)</a><br>
+    Backend: Google Apps Script (Web App) · Hosting: Vercel · Repo: GitHub
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
